@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+.local/
+storybook-static/
+debug.log
+
+.next-container/
+
+.container-stage5-build-*/
+
+# Synthetic container browser state; never a Docker build input.
+.container-ui-stage5/
+
+# Container fixture secrets and local execution outputs are never source.
+.stage5-private/
+ops/container-local/*.private.*
+ops/container-local/*.env
+ops/container-local/*.log
+ops/container-local/engine-before-fixture-*.safe.json
+ops/container-local/evidence/
+ops/container-local/output/
+
+# Local provider state and private validation outputs are not release source.
+.vercel/
+.stage6-private/
+.stage7-private/
+*.private.*

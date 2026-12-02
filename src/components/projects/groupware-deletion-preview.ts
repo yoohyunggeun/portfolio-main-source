@@ -1,0 +1,6 @@
+import type {DeletionPreview} from "./permanent-deletion-dialog";
+import type {GwDocument} from "./groupware-contract";
+export function normalizeGroupwareDeletion(id:string,detail:{data:GwDocument;etag:string|null},preview:{data:Record<string,unknown>;etag:string|null}):DeletionPreview{
+ const d=preview.data;if(detail.data.id!==id||d.id!==id||!Number.isSafeInteger(d.version)||d.version!==detail.data.version||detail.etag!=='"v'+d.version+'"'||preview.etag!==null&&preview.etag!==detail.etag)throw Error("preview_changed");if(typeof d.canDelete!=="boolean"||d.blockedReason!==null&&typeof d.blockedReason!=="string"||d.canDelete&&d.blockedReason!==null||!d.canDelete&&typeof d.blockedReason!=="string"||d.minimalIdentityRetained!==true)throw Error("unavailable");
+ const raw=d.deleteCounts as Record<string,unknown>|undefined,labels={documents:"문서 원본",approvers:"현재 결재선",submissions:"상신 회차·본문",steps:"회차별 결재·의견",events:"처리 이력",verifications:"승인 검증 기록·등록 지문"},counts=Object.entries(labels).map(([k,label])=>{if(!Number.isSafeInteger(raw?.[k])||Number(raw?.[k])<0)throw Error("unavailable");return{label,count:Number(raw?.[k])}});if(!detail.data.title||detail.data.title.length>240)throw Error("unavailable");return{id,name:detail.data.title,etag:detail.etag!,canDelete:d.canDelete,blockedReason:d.blockedReason as string|null,counts,retainedMovementCount:0};
+}

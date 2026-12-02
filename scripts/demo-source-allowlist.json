@@ -1,0 +1,21 @@
+[
+  "src/features/demos/frontend/async-search/AsyncSearch.tsx",
+  "src/features/demos/frontend/gallery-motion/GalleryMotion.jsx",
+  "src/features/demos/frontend/nextjs-boundaries/boundary-action.ts",
+  "src/features/demos/frontend/nextjs-boundaries/BoundaryControls.tsx",
+  "src/features/demos/frontend/nextjs-boundaries/BoundaryDemo.tsx",
+  "src/features/demos/frontend/optimistic-like/like-action.ts",
+  "src/features/demos/frontend/optimistic-like/OptimisticLike.tsx",
+  "src/features/demos/frontend/scroll-showcase/ScrollShowcase.jsx",
+  "src/features/demos/frontend/server-action-form/ActionForm.tsx",
+  "src/features/demos/frontend/server-action-form/form-action.ts",
+  "src/features/demos/frontend/shared/use-stored-state.ts",
+  "src/features/demos/frontend/shellgame/game.js",
+  "src/features/demos/frontend/suspense-report/SuspenseReport.tsx",
+  "src/features/demos/frontend/todolist/todo.js",
+  "src/features/demos/frontend/todolist/TodoList.tsx",
+  "src/features/demos/frontend/transition-search/TransitionSearch.tsx",
+  "src/features/demos/frontend/undo-cart/UndoCart.tsx",
+  "src/features/demos/frontend/zustand-cart/ZustandCart.tsx",
+  "src/features/demos/frontend/shellgame/animation.ts"
+]
